@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#160607">
+<meta name="description" content="Fictional cyclone and monsoon alert simulator for educational and entertainment use.">
+<title>Cyclone Alert Simulator — Fictional Demo</title>
+<style>
+:root{--bg:#09090c;--panel:#171116;--panel2:#211419;--red:#ed252d;--red2:#8d1019;--yellow:#ffd34d;--muted:#b9aeb2;--line:#4b252b;--green:#56d69a}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(circle at 50% -10%,#45151b 0,#16090d 34%,var(--bg) 72%);color:#fff;font-family:Arial,Helvetica,sans-serif;min-height:100vh}
+button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:11px;padding:12px 15px;font-weight:800;color:#fff;background:linear-gradient(135deg,#f12d36,#a50d1a);box-shadow:0 5px 18px #0007}button:active{transform:scale(.98)}button.secondary{background:#302329;border:1px solid #65404a;box-shadow:none}button.warning{background:linear-gradient(135deg,#f1b92d,#a65c08);color:#180d04}button.danger{background:#4b1a20;border:1px solid #a93b43;box-shadow:none}
+header{padding:17px 16px 12px;max-width:1050px;margin:auto}.brand{display:flex;align-items:center;gap:12px}.brand-icon{width:48px;height:48px;border-radius:14px;background:linear-gradient(145deg,#ff4149,#6c0711);display:grid;place-items:center;font-size:27px;box-shadow:0 0 24px #e21e2c55}.brand h1{font-size:clamp(18px,4vw,25px);letter-spacing:1.2px;margin:0}.brand p{margin:4px 0 0;color:#d4aeb2;font-size:11px;letter-spacing:1.5px;font-weight:bold}
+.fiction{margin:14px 0 0;padding:10px 12px;text-align:center;background:#3b1016;border:1px solid #ff6269;border-radius:9px;color:#fff;font-weight:900;font-size:12px;letter-spacing:.6px}
+main{max-width:1050px;margin:auto;padding:8px 16px 40px}.hero{position:relative;overflow:hidden;border:1px solid #8e252d;border-radius:17px;background:linear-gradient(115deg,#24090e 0%,#0d0d11 70%);padding:22px 18px;margin:8px 0 17px;box-shadow:0 15px 45px #0008}.hero:after{content:"";position:absolute;width:230px;height:230px;right:-75px;top:-70px;border:2px solid #ff303533;border-radius:50%;box-shadow:0 0 0 18px #ff303511,0 0 0 38px #ff30350a}.eyebrow{color:var(--yellow);font-size:11px;font-weight:900;letter-spacing:2px}.hero h2{font-size:clamp(27px,7vw,43px);line-height:1;margin:10px 0 8px;text-transform:uppercase}.hero p{color:#d8c9cc;max-width:620px;line-height:1.5;margin:0}.live-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.pill{font-size:11px;padding:7px 10px;border-radius:20px;background:#30171d;border:1px solid #71303a;color:#ffdce0;font-weight:800}.pill.red{background:#a00d19;color:white;border-color:#ff6971}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.stat,.card{background:linear-gradient(145deg,#1d151a,#100e12);border:1px solid var(--line);border-radius:14px;padding:15px;box-shadow:0 8px 25px #0004}.stat small{display:block;color:#bdaeb2;font-weight:800;font-size:10px;letter-spacing:1px;text-transform:uppercase}.stat strong{display:block;margin-top:8px;font-size:clamp(18px,4vw,25px);overflow-wrap:anywhere}.stat .sub{font-size:11px;color:#9f9296;margin-top:5px}.section-title{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:23px 0 11px}.section-title h3{margin:0;font-size:16px;letter-spacing:.7px}.section-title span{font-size:11px;color:var(--muted)}
+.card{margin-top:12px}.card h3{margin:0 0 14px;font-size:16px}.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}.field label{font-size:11px;font-weight:800;color:#d7c5ca;letter-spacing:.5px}.field input,.field select,.field textarea{width:100%;background:#0d0b0f;color:#fff;border:1px solid #57323a;border-radius:9px;padding:12px;outline:none;min-width:0}.field textarea{min-height:84px;resize:vertical}.field input:focus,.field select:focus,.field textarea:focus{border-color:#ff4b54;box-shadow:0 0 0 2px #ff4b5422}.check{display:flex;align-items:center;gap:9px;color:#e5dadd;font-size:13px}.check input{accent-color:#ed252d;width:18px;height:18px}.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}.alert-list{display:grid;gap:9px}.alert-item{display:flex;justify-content:space-between;gap:12px;align-items:center;background:#120f13;border:1px solid #46242b;padding:12px;border-radius:11px}.alert-item strong{display:block;font-size:13px}.alert-item small{display:block;color:#b7a8ad;margin-top:5px;font-size:11px}.status{font-size:10px;font-weight:900;padding:5px 8px;border-radius:20px;background:#322a12;color:#ffdb68;white-space:nowrap}.status.triggered{background:#153626;color:#7ff0b5}.status.cancelled{background:#352329;color:#d5aab0}.empty{color:#9d9094;text-align:center;padding:20px;font-size:13px}
+footer{max-width:1050px;margin:auto;padding:0 16px 30px;color:#8f8589;font-size:11px;line-height:1.6;text-align:center}
+.overlay{position:fixed;inset:0;z-index:20;background:#050407f5;display:none;overflow:auto;padding:15px}.overlay.show{display:block}.poster{max-width:560px;min-height:90vh;margin:0 auto;background:linear-gradient(160deg,#27070b,#09090c 45%,#21090d);border:2px solid #e52a35;border-radius:13px;padding:13px;box-shadow:0 0 45px #ef1d2c33;position:relative}.poster-top{display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid var(--yellow);padding-bottom:10px}.poster-top b{font-size:12px;letter-spacing:1px}.poster-top span{font-size:10px;color:#ffd34d;text-align:right}.poster-mark{margin-top:13px;border:1px solid #8b333a;background:#100b0e;border-radius:9px;text-align:center;padding:15px 8px}.poster-mark .small{font-weight:900;color:#f4c64a;letter-spacing:2px;font-size:10px}.poster-mark h2{font-size:clamp(27px,8vw,43px);margin:7px 0 0;line-height:1}.poster-mark .redword{font-size:clamp(30px,9vw,48px);font-weight:1000;color:#ff2632;text-shadow:0 0 20px #f00a}.poster-mark p{margin:5px 0 0;font-size:12px;font-weight:900}.poster-meta{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:10px 0}.meta-box{background:#140e12;border:1px solid #5a252d;border-radius:7px;padding:9px}.meta-box small{display:block;color:#bcaeb1;font-size:9px;font-weight:bold}.meta-box b{display:block;color:#ffd34d;margin-top:4px;font-size:13px;overflow-wrap:anywhere}.satellite{height:210px;border-radius:8px;border:1px solid #6c555b;position:relative;overflow:hidden;background:radial-gradient(ellipse at 52% 48%,#d9dce0 0 3%,#727b85 4% 8%,#d1d4d4 9% 16%,#727b80 17% 22%,#c4c7c8 23% 31%,#38434c 32% 39%,#111820 40% 65%,#07090e 66%);display:grid;place-items:center}.satellite:before{content:"";position:absolute;inset:-20%;background:repeating-conic-gradient(from 12deg at 52% 48%,#ffffff00 0 7deg,#ffffff19 8deg 12deg,#ffffff00 13deg 22deg);filter:blur(5px);animation:spin 32s linear infinite}.satellite:after{content:"";position:absolute;inset:0;background:linear-gradient(120deg,#e7e7e711,#0008)}.satellite strong{position:relative;z-index:1;background:#08090bbd;padding:8px 12px;border:1px solid #aaa6;border-radius:6px;font-size:12px;letter-spacing:1px}@keyframes spin{to{transform:rotate(360deg)}}.poster-section{margin-top:9px;padding:10px;border:1px solid #6b3339;border-radius:8px;background:#140d11}.poster-section h3{font-size:13px;color:#ffd34d;margin:0 0 6px}.poster-section p,.poster-section li{font-size:11px;line-height:1.45;color:#eee0e2}.poster-section p{margin:0}.poster-section ul{margin:5px 0 0;padding-left:18px}.districts{font-size:11px;font-weight:bold;line-height:1.7}.disclaimer{margin-top:10px;padding:10px;border:2px dashed #ffd34d;color:#fff;background:#4a1118;text-align:center;font-size:11px;font-weight:1000;line-height:1.4}.poster-controls{max-width:560px;margin:12px auto;display:flex;flex-wrap:wrap;gap:8px}.poster-controls button{flex:1}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:50;background:#f8e7e9;color:#21080c;padding:11px 15px;border-radius:9px;font-size:12px;font-weight:800;box-shadow:0 5px 25px #0008;display:none;max-width:90%;text-align:center}.toast.show{display:block}
+@media(min-width:700px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.hero{padding:30px}.satellite{height:260px}}@media(max-width:420px){main{padding-left:11px;padding-right:11px}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.alert-item{align-items:flex-start;flex-direction:column}.poster{padding:9px}.poster-meta{gap:5px}.meta-box{padding:7px}}
+@media print{body *{visibility:hidden}.poster,.poster *{visibility:visible}.poster{position:absolute;left:0;top:0;width:100%;max-width:none;border:0;box-shadow:none}.poster-controls{display:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><div class="brand-icon">🌀</div><div><h1>CYCLONE ALERT SIMULATOR</h1><p>WEATHER BULLETIN • DEMONSTRATION MODE</p></div></div>
+  <div class="fiction">⚠ FICTIONAL SIMULATION — NOT AN OFFICIAL GOVERNMENT OR IMD WARNING</div>
+</header>
+<main>
+  <section class="hero">
+    <div class="eyebrow">WEATHER SIMULATION CONTROL PANEL</div>
+    <h2>Emergency Alert<br><span style="color:#ff303a">Simulator</span></h2>
+    <p>Create fictional cyclone and monsoon bulletins, schedule a local reminder, and preview a dramatic warning poster. This app does not monitor real weather.</p>
+    <div class="live-row"><span class="pill red">● SIMULATOR ACTIVE</span><span class="pill">LOCAL TIME: <span id="clock">--:--:--</span></span><span class="pill">DEMO ONLY</span></div>
+  </section>
+  <div class="grid">
+    <div class="stat"><small>Next scheduled alert</small><strong id="nextAlert">None</strong><div class="sub" id="nextWhen">No alert scheduled</div></div>
+    <div class="stat"><small>Countdown</small><strong id="countdown">--:--:--</strong><div class="sub">While this page remains open</div></div>
+    <div class="stat"><small>Scheduled alerts</small><strong id="scheduledCount">0</strong><div class="sub">Saved on this device</div></div>
+    <div class="stat"><small>Triggered alerts</small><strong id="triggeredCount">0</strong><div class="sub">Simulation history</div></div>
+  </div>
+  <div class="section-title"><h3>＋ CREATE A SCHEDULED ALERT</h3><span>Set your own demo time</span></div>
+  <section class="card">
+    <form id="alertForm">
+      <div class="form-grid">
+        <div class="field full"><label for="title">ALERT TITLE</label><input id="title" maxlength="70" required value="Extremely Severe Cyclonic Storm" placeholder="Enter alert title"></div>
+        <div class="field"><label for="category">WARNING CATEGORY</label><select id="category"><option>Cyclone Warning</option><option>Severe Cyclonic Storm</option><option selected>Extremely Severe Cyclonic Storm</option><option>Super Cyclonic Storm</option><option>Extreme Monsoon Warning</option><option>Heavy Rainfall Warning</option></select></div>
+        <div class="field"><label for="level">WARNING LEVEL</label><select id="level"><option>Yellow</option><option>Orange</option><option selected>Red</option></select></div>
+        <div class="field"><label for="date">ALERT DATE</label><input id="date" type="date" required></div>
+        <div class="field"><label for="time">ALERT TIME</label><input id="time" type="time" required></div>
+        <div class="field"><label for="region">REGION</label><select id="region"><option>Coastal Odisha</option><option>West Bengal</option><option>Andhra Pradesh</option><option>Other / Custom</option></select></div>
+        <div class="field"><label for="cyclone">FICTIONAL CYCLONE NAME</label><input id="cyclone" maxlength="30" value="VEGA" placeholder="Example: VEGA"></div>
+        <div class="field"><label for="wind">SIMULATED WIND SPEED</label><input id="wind" maxlength="30" value="155–165 km/h" placeholder="Example: 120 km/h"></div>
+        <div class="field"><label for="rain">SIMULATED RAINFALL</label><input id="rain" maxlength="40" value="Very heavy to extremely heavy" placeholder="Rainfall description"></div>
+        <div class="field full"><label for="message">CUSTOM WARNING MESSAGE</label><textarea id="message">This is a fictional weather simulation. Please use the poster preview for demonstration only. For real weather information, check official IMD updates.</textarea></div>
+        <div class="field full"><label class="check"><input id="soundToggle" type="checkbox" checked> Play a short alert sound when triggered</label></div>
+      </div>
+      <div class="actions"><button type="submit">SAVE SCHEDULE</button><button type="button" class="secondary" id="previewBtn">PREVIEW POSTER</button><button type="button" class="secondary" id="testBtn">TEST NOTIFICATION</button></div>
+    </form>
+  </section>
+  <div class="section-title"><h3>◷ SCHEDULED ALERTS</h3><span>Stored in this browser</span></div>
+  <section class="card"><div id="alertList" class="alert-list"><div class="empty">No alerts scheduled yet.</div></div></section>
+  <div class="section-title"><h3>▤ ALERT HISTORY</h3><button class="danger" id="clearHistory" style="padding:8px 10px;font-size:10px">CLEAR HISTORY</button></div>
+  <section class="card"><div id="historyList" class="alert-list"><div class="empty">No triggered alerts yet.</div></div></section>
+  <div class="section-title"><h3>⚙ SETTINGS & TESTS</h3></div>
+  <section class="card">
+    <div class="actions" style="margin-top:0"><button class="secondary" id="notifyBtn">ENABLE NOTIFICATIONS</button><button class="secondary" id="soundTest">TEST SOUND</button><button class="secondary" id="posterTest">TEST POSTER</button><button class="danger" id="resetBtn">RESET APP DATA</button></div>
+    <p style="color:#a99ba0;font-size:11px;line-height:1.6;margin:13px 0 0">Notifications require browser permission and HTTPS (GitHub Pages provides HTTPS). Local timers only run while this page is open and active; the browser or Android may pause timers when the page is backgrounded or the phone sleeps.</p>
+  </section>
+</main>
+<footer>FICTIONAL EDUCATIONAL / ENTERTAINMENT SIMULATOR. Not affiliated with the Government of India, IMD, NDMA or any emergency authority. No real-time weather data is provided. For genuine warnings, consult official authorities.</footer>
+
+<div class="overlay" id="posterOverlay" role="dialog" aria-modal="true" aria-label="Fictional cyclone warning poster">
+  <article class="poster" id="poster">
+    <div class="poster-top"><b>WEATHER WARNING BULLETIN</b><span>SIMULATION<br>DEMO ONLY</span></div>
+    <div class="poster-mark"><div class="small">FICTIONAL WEATHER EVENT</div><h2>CYCLONE ALERT</h2><div class="redword" id="pLevel">RED ALERT</div><p id="pCategory">EXTREMELY SEVERE CYCLONIC STORM</p></div>
+    <div class="poster-meta">
+      <div class="meta-box"><small>DATE OF SIMULATED ALERT</small><b id="pDate">--</b></div>
+      <div class="meta-box"><small>TIME (LOCAL)</small><b id="pTime">--</b></div>
+      <div class="meta-box"><small>FICTIONAL SYSTEM NAME</small><b id="pName">VEGA</b></div>
+      <div class="meta-box"><small>SIMULATED WIND SPEED</small><b id="pWind">155–165 km/h</b></div>
+      <div class="meta-box"><small>REGION</small><b id="pRegion">Coastal Odisha</b></div>
+      <div class="meta-box"><small>SIMULATED RAINFALL</small><b id="pRain">Very heavy</b></div>
+    </div>
+    <div class="satellite"><strong>ILLUSTRATIVE CYCLONE GRAPHIC</strong></div>
+    <section class="poster-section"><h3 id="pAdvisoryTitle">WEATHER ADVISORY — COASTAL ODISHA</h3><p id="pMessage"></p></section>
+    <section class="poster-section"><h3>SAFETY REMINDER</h3><ul><li>Avoid unnecessary outdoor movement during severe weather.</li><li>Stay away from trees, damaged structures and electric wires.</li><li>Never walk or drive through floodwater.</li><li>Follow genuine official weather and emergency updates.</li></ul></section>
+    <section class="poster-section"><h3>REGION FOR THIS SIMULATION</h3><div class="districts" id="pDistricts">PURI • KHORDHA • CUTTACK • JAGATSINGHPUR • KENDRAPARA • BHADRAK • BALASORE</div></section>
+    <div class="disclaimer">⚠ FICTIONAL SIMULATION — NOT AN ACTUAL GOVERNMENT, IMD OR NDMA WARNING. ALL EVENT DETAILS ARE MADE UP.</div>
+  </article>
+  <div class="poster-controls"><button id="downloadBtn">DOWNLOAD POSTER</button><button class="secondary" id="shareBtn">SHARE</button><button class="secondary" id="closePoster">CLOSE</button></div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const STORAGE_KEY = 'cycloneAlertSimulator.v1';
+  let alerts = [], history = [], currentPoster = null, timerId = null, audioContext = null;
+  const nowLocalParts = () => {
+    const d = new Date();
+    const pad = n => String(n).padStart(2,'0');
+    return {date:`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`,time:`${pad(d.getHours())}:${pad(d.getMinutes())}`};
+  };
+  const escapeHTML = s => String(s ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  function toast(msg){$('toast').textContent=msg;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2800)}
+  function load(){try{const data=JSON.parse(localStorage.getItem(STORAGE_KEY)||'{}');alerts=Array.isArray(data.alerts)?data.alerts:[];history=Array.isArray(data.history)?data.history:[]}catch(e){alerts=[];history=[]}}
+  function save(){localStorage.setItem(STORAGE_KEY,JSON.stringify({alerts,history}))}
+  function when(a){return new Date(`${a.date}T${a.time}:00`)}
+  function fmt(d){return d.toLocaleString(undefined,{year:'numeric',month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'})}
+  function render(){
+    const pending=alerts.filter(a=>a.status==='Scheduled').sort((a,b)=>when(a)-when(b));
+    $('scheduledCount').textContent=pending.length;
+    $('triggeredCount').textContent=history.length;
+    if(pending.length){$('nextAlert').textContent=pending[0].title;$('nextWhen').textContent=fmt(when(pending[0]));}
+    else{$('nextAlert').textContent='None';$('nextWhen').textContent='No alert scheduled';$('countdown').textContent='--:--:--'}
+    $('alertList').innerHTML=pending.length?pending.map(a=>`<div class="alert-item"><div><strong>${escapeHTML(a.title)}</strong><small>${escapeHTML(a.level)} ALERT • ${escapeHTML(a.region)}<br>${escapeHTML(fmt(when(a)))}</small></div><div class="actions" style="margin:0"><span class="status">SCHEDULED</span><button class="secondary" data-preview="${a.id}" style="padding:7px 9px;font-size:10px">POSTER</button><button class="danger" data-delete="${a.id}" style="padding:7px 9px;font-size:10px">CANCEL</button></div></div>`).join(''):'<div class="empty">No alerts scheduled yet.</div>';
+    $('historyList').innerHTML=history.length?history.slice().reverse().map(a=>`<div class="alert-item"><div><strong>${escapeHTML(a.title)}</strong><small>${escapeHTML(a.level)} ALERT • Triggered ${escapeHTML(a.triggeredAt||'')}</small></div><span class="status triggered">TRIGGERED</span></div>`).join(''):'<div class="empty">No triggered alerts yet.</div>';
+    document.querySelectorAll('[data-preview]').forEach(b=>b.onclick=()=>{const a=alerts.find(x=>x.id===b.dataset.preview);if(a)showPoster(a)});
+    document.querySelectorAll('[data-delete]').forEach(b=>b.onclick=()=>{alerts=alerts.filter(x=>x.id!==b.dataset.delete);save();render();toast('Scheduled alert cancelled')});
+  }
+  function updateClock(){
+    const d=new Date();$('clock').textContent=d.toLocaleTimeString();
+    const next=alerts.filter(a=>a.status==='Scheduled').sort((a,b)=>when(a)-when(b))[0];
+    if(next){let ms=when(next)-d;if(ms<=0){$('countdown').textContent='DUE';}else{const s=Math.floor(ms/1000),h=Math.floor(s/3600),m=Math.floor(s%3600/60),sec=s%60;$('countdown').textContent=[h,m,sec].map(n=>String(n).padStart(2,'0')).join(':')}}
+  }
+  function beep(){
+    try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;audioContext=audioContext||new AC();if(audioContext.state==='suspended')audioContext.resume();[0,0.22,0.44].forEach((delay,i)=>{const osc=audioContext.createOscillator(),gain=audioContext.createGain();osc.type='sawtooth';osc.frequency.value=i%2?660:880;gain.gain.setValueAtTime(.0001,audioContext.currentTime+delay);gain.gain.exponentialRampToValueAtTime(.12,audioContext.currentTime+delay+.02);gain.gain.exponentialRampToValueAtTime(.0001,audioContext.currentTime+delay+.16);osc.connect(gain);gain.connect(audioContext.destination);osc.start(audioContext.currentTime+delay);osc.stop(audioContext.currentTime+delay+.18)})}catch(e){toast('Sound is unavailable in this browser')}
+  }
+  async function notify(a){
+    if('Notification'in window&&Notification.permission==='granted'){
+      try{const n=new Notification('FICTIONAL ALERT: '+a.title,{body:`${a.level} level • Tap to view the simulation poster`,tag:a.id});n.onclick=()=>{window.focus();showPoster(a);n.close()}}catch(e){}
+    }
+    if(a.sound)beep();
+    showPoster(a);
+  }
+  function checkDue(){
+    const now=Date.now();let changed=false;
+    alerts.forEach(a=>{if(a.status==='Scheduled'&&when(a).getTime()<=now){a.status='Triggered';a.triggeredAt=fmt(new Date());history.push({...a});changed=true;notify(a)}});
+    if(changed){save();render()}
+  }
+  function start(){if(timerId)clearInterval(timerId);timerId=setInterval(()=>{updateClock();checkDue()},1000);updateClock();checkDue()}
+  function readForm(){
+    return {id:(crypto.randomUUID?crypto.randomUUID():String(Date.now()+Math.random())),title:$('title').value.trim(),category:$('category').value,level:$('level').value,date:$('date').value,time:$('time').value,region:$('region').value,cyclone:$('cyclone').value.trim()||'DEMO',wind:$('wind').value.trim()||'Not specified',rain:$('rain').value.trim()||'Not specified',message:$('message').value.trim(),sound:$('soundToggle').checked,status:'Scheduled'};
+  }
+  $('alertForm').addEventListener('submit',e=>{
+    e.preventDefault();const a=readForm();if(!a.date||!a.time){toast('Please choose a date and time');return}
+    if(when(a).getTime()<=Date.now()){toast('Choose a future date and time');return}
+    alerts.push(a);save();render();start();toast('Fictional alert scheduled on this device');
+  });
+  function showPoster(a){
+    currentPoster=a;
+    $('pLevel').textContent=a.level.toUpperCase()+' ALERT';
+    $('pCategory').textContent=a.category.toUpperCase();
+    $('pDate').textContent=a.date||nowLocalParts().date;$('pTime').textContent=a.time||nowLocalParts().time;
+    $('pName').textContent=a.cyclone||'DEMO';$('pWind').textContent=a.wind||'Not specified';
+    $('pRegion').textContent=a.region||'Demo region';$('pRain').textContent=a.rain||'Not specified';
+    $('pMessage').textContent=a.message||'This is a fictional weather simulation.';
+    $('pAdvisoryTitle').textContent='WEATHER ADVISORY — '+(a.region||'DEMO REGION').toUpperCase();
+    $('pDistricts').textContent=a.region==='Coastal Odisha'?'PURI • KHORDHA • CUTTACK • JAGATSINGHPUR • KENDRAPARA • BHADRAK • BALASORE':a.region.toUpperCase()+' • SIMULATED REGION';
+    $('posterOverlay').classList.add('show');document.body.style.overflow='hidden';
+  }
+  function closePoster(){$('posterOverlay').classList.remove('show');document.body.style.overflow=''}
+  $('previewBtn').onclick=()=>showPoster(readForm());
+  $('posterTest').onclick=()=>showPoster(readForm());
+  $('closePoster').onclick=closePoster;
+  $('posterOverlay').addEventListener('click',e=>{if(e.target===$('posterOverlay'))closePoster()});
+  $('downloadBtn').onclick=()=>{
+    if(!currentPoster)return;
+    // Print-to-PDF is a reliable no-library fallback on mobile and desktop.
+    window.print();
+  };
+  $('shareBtn').onclick=async()=>{
+    if(!currentPoster)return;const text=`FICTIONAL CYCLONE ALERT SIMULATION\n${currentPoster.title}\n${currentPoster.level} ALERT\n${currentPoster.date} ${currentPoster.time}\nNOT AN OFFICIAL GOVERNMENT OR IMD WARNING.`;
+    if(navigator.share){try{await navigator.share({title:'Fictional Cyclone Alert',text})}catch(e){}}
+    else if(navigator.clipboard){try{await navigator.clipboard.writeText(text);toast('Simulation details copied')}catch(e){toast('Sharing is not supported here')}}
+    else toast('Sharing is not supported in this browser');
+  };
+  $('notifyBtn').onclick=async()=>{
+    if(!('Notification'in window)){toast('This browser does not support notifications');return}
+    const p=await Notification.requestPermission();toast(p==='granted'?'Notifications enabled':'Notification permission not granted');
+  };
+  $('testBtn').onclick=async()=>{
+    const a=readForm();if('Notification'in window&&Notification.permission==='granted'){try{new Notification('FICTIONAL ALERT TEST',{body:'This is only a test from Cyclone Alert Simulator.'})}catch(e){}}
+    else toast('Allow notifications in Settings to test browser notifications');
+    showPoster(a);
+  };
+  $('soundTest').onclick=beep;
+  $('clearHistory').onclick=()=>{if(confirm('Clear all triggered alert history?')){history=[];save();render();toast('History cleared')}};
+  $('resetBtn').onclick=()=>{if(confirm('Delete all scheduled alerts and history from this browser?')){alerts=[];history=[];save();render();toast('App data reset')}};
+  const parts=nowLocalParts();$('date').value=parts.date;$('time').value=parts.time;
+  load();render();start();
+})();
+</script>
+</body>
+</html>
